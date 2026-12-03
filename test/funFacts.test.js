@@ -28,3 +28,8 @@ test('randomFunFact combines an intro and a fact', () => {
 	assert.ok(text.startsWith(intros[0]))
 	assert.ok(text.endsWith(facts[0](15340)))
 })
+
+test('numbers use Spanish separators, also with 4 digits', () => {
+	assert.match(facts[2](15340), /1\.534 generaciones/)
+	assert.match(facts[15](15340), /1,5 mil millones/)
+})

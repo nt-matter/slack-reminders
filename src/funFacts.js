@@ -19,13 +19,10 @@ const intros = [
 	'Para que se entienda bien:',
 ]
 
-// Spanish number formatting with forced thousands separator ("1.234", not "1234").
+// Same separators as es-AR ("1.234,5"), but de-DE also groups 4-digit numbers,
+// which es-AR skips. useGrouping: 'always' would fix that, but not on Node 18 (Netlify).
 function formatNumber(n, decimals = 0) {
-	return n.toLocaleString('es-AR', {
-		minimumFractionDigits: 0,
-		maximumFractionDigits: decimals,
-		useGrouping: 'always',
-	})
+	return n.toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: decimals })
 }
 
 // Rounds to a sensible precision so big numbers don't pretend to be exact.
