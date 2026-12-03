@@ -11,6 +11,10 @@ Custom integration for EpicDevs internal slack reminders
 - `netlify/functions/dailyReminders.js`: corre todos los días a las 11:00 UTC (`netlify.toml`) y manda los mensajes al webhook.
 - `src/funFacts.js`: comparaciones absurdas que se suman, al azar, a los cumpleaños.
 
+## Node
+
+Node 24, fijado en `.nvmrc`. Netlify usa esa versión para el build y las funciones.
+
 ## Probar sin mandar nada
 
 ```sh

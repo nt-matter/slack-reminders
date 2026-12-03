@@ -20,7 +20,7 @@ const intros = [
 ]
 
 // Same separators as es-AR ("1.234,5"), but de-DE also groups 4-digit numbers,
-// which es-AR skips. useGrouping: 'always' would fix that, but not on Node 18 (Netlify).
+// which es-AR skips. Works on any Node version, unlike useGrouping: 'always'.
 function formatNumber(n, decimals = 0) {
 	return n.toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: decimals })
 }
